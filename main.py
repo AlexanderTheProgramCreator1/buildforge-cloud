@@ -191,7 +191,7 @@ async def build(
         if not artifact.is_file():
             raise HTTPException(500, "Compiler completed but no artifact was produced.")
 
-        final_path = ARTIFACT_ROOT / (build_id + artifact.suffix)
+        final_path = ARTIFACT_ROOT / (build_id + (artifact.suffix or ".bin"))
         shutil.copy2(artifact, final_path)
         return {
             "build_id": build_id,
